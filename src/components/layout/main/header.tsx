@@ -3,7 +3,7 @@ import { paths } from "@/routes/paths";
 import { isLightColor } from "@/utils/utils";
 import { Link, Typography, useScrollTrigger } from "@mui/material";
 import { alpha, Stack, useTheme } from "@mui/system";
-import type { FC } from "react";
+import type { FC, MouseEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const menuMap = [
@@ -24,9 +24,26 @@ export const Header: FC = () => {
     threshold: 40,
   });
 
-  // Unscrolled on the home page, the header floats over the Hero's dark
-  // overlay instead of the page background — check that color too.
-  const isOverHero = !scrolled && location.pathname === paths.home;
+  const isHomePage = location.pathname === paths.home;
+  const isOverHero = !scrolled && isHomePage;
+
+  const handleMenuClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+
+    const isSectionLink = href.startsWith("#");
+
+    if (isSectionLink && isHomePage) return;
+
+    e.preventDefault();
+
+    if (isSectionLink) {
+      navigate({ pathname: paths.home, hash: href });
+    } else if (href === paths.home && isHomePage) {
+      globalThis.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      navigate(href);
+    }
+  };
 
   const effectiveBackground = isOverHero
     ? HERO_OVERLAY_COLOR
@@ -93,24 +110,13 @@ export const Header: FC = () => {
           {menuMap.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
-              underline="none"
-              onClick={
-                item.href.startsWith("#")
-                  ? undefined
-                  : (e) => {
-                      e.preventDefault();
-                      if (item.href === paths.home) {
-                        if (location.pathname === paths.home) {
-                          window.scrollTo({ top: 0, behavior: "smooth" });
-                        } else {
-                          navigate(paths.home);
-                        }
-                      } else {
-                        navigate(item.href);
-                      }
-                    }
+              href={
+                item.href.startsWith("#") && !isHomePage
+                  ? `${paths.home}${item.href}`
+                  : item.href
               }
+              underline="none"
+              onClick={(e) => handleMenuClick(e, item.href)}
               sx={{
                 position: "relative",
                 color: alpha(textColor, 0.7),

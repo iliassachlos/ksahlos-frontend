@@ -47,8 +47,8 @@ export const Journey: FC = () => {
           borderBottom: `1px solid ${theme.palette.divider}`,
           fontWeight: 500,
           fontSize: 13,
-          pb: 2,
-          mb: 1,
+          pb: 1.5,
+          mb: 0.5,
         }}
       >
         {title}
@@ -65,7 +65,7 @@ export const Journey: FC = () => {
             alignItems: "center",
             alignSelf: "stretch",
             borderBottom: `1px solid ${alpha(theme.palette.divider, 0.4)}`,
-            py: 2,
+            py: 0.75,
             mx: { xs: 2, md: 1 },
           }}
         >
@@ -75,7 +75,7 @@ export const Journey: FC = () => {
               justifyContent: "center",
               alignItems: "flex-start",
               alignSelf: "stretch",
-              gap: 0.5,
+              gap: 0.25,
             }}
           >
             <Typography
@@ -86,7 +86,7 @@ export const Journey: FC = () => {
             </Typography>
             <Typography
               variant="body2"
-              sx={{ color: "text.disabled", mt: 0.5 }}
+              sx={{ color: "text.disabled" }}
             >
               {item.venue}
             </Typography>
@@ -136,7 +136,7 @@ export const Journey: FC = () => {
           variant="caption"
           sx={{ display: "block", color: "text.disabled" }}
         >
-          Konstantinos Sahlos — Eresos, Lesvos
+          Konstantinos Sahlos — Skala Eresos, Lesvos
         </Typography>
       </Stack>
 
@@ -195,7 +195,7 @@ export const Journey: FC = () => {
             </Typography>
             <Typography variant="body1">
               In recent years I have been greatly influenced by minimalism,
-              abstract and impressionist visual art. Nowadays I mostly do not
+              abstract and impressionist visual art styles. Nowadays I mostly do not
               shoot what I see, but what I would like to see.
             </Typography>
             <Typography variant="body1">

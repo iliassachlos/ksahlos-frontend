@@ -49,7 +49,7 @@ export const Contact: FC = () => {
         }}
       >
         <Typography variant="body2" color={theme.palette.text.secondary}>
-          Eresos, Lesvos — Greece
+          Skala Eresos, Lesvos — Greece
         </Typography>
         <Typography variant="body2" color={theme.palette.text.secondary}>
           +30 693 700 0041

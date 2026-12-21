@@ -1,20 +1,71 @@
 import type { Photo } from "@/types/photos";
 import CloseIcon from "@mui/icons-material/Close";
+import EastIcon from "@mui/icons-material/East";
+import WestIcon from "@mui/icons-material/West";
 import { Box, Dialog, IconButton, Stack } from "@mui/material";
-import { type FC } from "react";
+import { useEffect, type FC } from "react";
 
 type PhotoDialogProps = {
   photo: Photo;
   onClose: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
 };
 
-export const PhotoDialog: FC<PhotoDialogProps> = ({ photo, onClose }) => {
-  const controlButtonSx = {
-    color: "white",
-    bgcolor: "rgba(0, 0, 0, 0.45)",
-    backdropFilter: "blur(6px)",
-    "&:hover": { bgcolor: "rgba(0, 0, 0, 0.65)" },
-  };
+const controlButtonSx = {
+  color: "white",
+  bgcolor: "rgba(0, 0, 0, 0.45)",
+  backdropFilter: "blur(6px)",
+  "&:hover": { bgcolor: "rgba(0, 0, 0, 0.65)" },
+};
+
+const arrowButtonSx = {
+  ...controlButtonSx,
+  position: "fixed",
+  top: "50%",
+  transform: "translateY(-50%)",
+  width: 48,
+  height: 48,
+};
+
+export const PhotoDialog: FC<PhotoDialogProps> = ({
+  photo,
+  onClose,
+  onPrev,
+  onNext,
+}) => {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") onPrev?.();
+      if (e.key === "ArrowRight") onNext?.();
+    };
+
+    globalThis.addEventListener("keydown", handleKeyDown);
+    return () => globalThis.removeEventListener("keydown", handleKeyDown);
+  }, [onPrev, onNext]);
+
+  const renderArrows = () => (
+    <>
+      {onPrev && (
+        <IconButton
+          onClick={onPrev}
+          aria-label="Previous photo"
+          sx={{ ...arrowButtonSx, left: { xs: 12, md: 32 } }}
+        >
+          <WestIcon />
+        </IconButton>
+      )}
+      {onNext && (
+        <IconButton
+          onClick={onNext}
+          aria-label="Next photo"
+          sx={{ ...arrowButtonSx, right: { xs: 12, md: 32 } }}
+        >
+          <EastIcon />
+        </IconButton>
+      )}
+    </>
+  );
 
   const renderToolbar = () => (
     <Stack
@@ -59,7 +110,7 @@ export const PhotoDialog: FC<PhotoDialogProps> = ({ photo, onClose }) => {
           alt={photo.title}
           sx={{
             display: "block",
-            maxWidth: "92vw",
+            maxWidth: { xs: "92vw", md: "calc(100vw - 200px)" },
             maxHeight: "80vh",
             objectFit: "contain",
             borderRadius: 2,
@@ -67,6 +118,7 @@ export const PhotoDialog: FC<PhotoDialogProps> = ({ photo, onClose }) => {
         />
       </Box>
 
+      {renderArrows()}
       {renderToolbar()}
     </Dialog>
   );

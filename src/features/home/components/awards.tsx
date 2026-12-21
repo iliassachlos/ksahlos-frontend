@@ -56,7 +56,7 @@ export const Awards: FC = () => {
           color="textSecondary"
           sx={{ maxWidth: 620 }}
         >
-          Selected honors from international photography contests and
+          Honors from international photography contests and
           publications.
         </Typography>
       </Stack>

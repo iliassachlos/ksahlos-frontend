@@ -2,7 +2,13 @@ import { alpha, Box, Button, Stack, Typography, useTheme } from "@mui/material";
 import { useState, type FC } from "react";
 import { useGetPhotosQuery } from "@/store/apis/photos-api";
 import { isLightColor } from "@/utils/utils";
+import { motion } from "framer-motion";
 import { HERO_OVERLAY_COLOR, HOME_TOP_OFFSET } from "@/data/globals";
+import { slideDown, slideInFromLeft, slideUp } from "@/utils/animations";
+
+const titleReveal = slideInFromLeft({ distance: 120, duration: 1.2, delay: 0.2 });
+const overlineReveal = slideDown({ distance: 40, duration: 1.2, delay: 0.4 });
+const subtitleReveal = slideUp({ distance: 40, duration: 1.2, delay: 0.6 });
 
 export const Hero: FC = () => {
   const { data: heroPhotos } = useGetPhotosQuery({ hero: true });
@@ -55,7 +61,7 @@ export const Hero: FC = () => {
           position: "absolute",
           inset: 0,
           bgcolor: HERO_OVERLAY_COLOR,
-          backdropFilter: "blur(6px)",
+          backdropFilter: "blur(3px)",
           WebkitBackdropFilter: "blur(4px)",
         }}
       />
@@ -91,16 +97,24 @@ export const Hero: FC = () => {
             }}
           >
             <Typography
+              component={motion.span}
+              variants={overlineReveal}
+              initial="hidden"
+              animate="visible"
               variant="overline"
               sx={{
                 color: alpha(textColor, 0.9),
                 textTransform: "uppercase",
               }}
             >
-              Fine-Art Photography &amp; Digital Creations
+              Fine-Art Photography &amp; Digital Paintings
             </Typography>
 
             <Typography
+              component={motion.h1}
+              variants={titleReveal}
+              initial="hidden"
+              animate="visible"
               variant="h1"
               sx={{
                 color: textColor,
@@ -112,6 +126,10 @@ export const Hero: FC = () => {
           </Stack>
 
           <Typography
+            component={motion.p}
+            variants={subtitleReveal}
+            initial="hidden"
+            animate="visible"
             variant="subtitle1"
             sx={{
               color: alpha(textColor, 0.75),
@@ -119,7 +137,7 @@ export const Hero: FC = () => {
               maxWidth: "40ch",
             }}
           >
-           Minimalist and surreal artworks on cotton paper and canvas
+           Minimalist and surreal artworks on canvas and cotton paper
           </Typography>
 
           <Button
