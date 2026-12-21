@@ -58,7 +58,7 @@ export const Welcome: FC = () => {
             letterSpacing: "-0.015em",
           }}
         >
-          The camera is not used by me just to take photos — it is a tool to create{" "}
+          My camera is not used just to take photos — it is a tool to create{" "}
           <Box component="em" sx={{ fontStyle: "italic", fontWeight: 500 }}>
             fine art.
           </Box>
@@ -92,9 +92,8 @@ export const Welcome: FC = () => {
           variant="body1"
           sx={{ mt: 2.5 }}
         >
-          Printing is performed personally using pigment-ink printers and deliver the prints on museum-quality
-          paper for the highest archival resistance, and canvas signed by the artist. Every print ships with a
-          Certificate of Authenticity worldwide.
+          Printing is performed in my personal printing lab using pigment-ink printers and deliver the prints on canvas and/or museum-quality
+          paper for the highest archival resistance. Each print is signed by me and ships with a certificate of authenticity worldwide.
         </Typography>
 
         <Stack

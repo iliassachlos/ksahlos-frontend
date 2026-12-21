@@ -11,12 +11,12 @@ export const soloExhibitions: Exhibition[] = [
     date: "Oct 2025",
   },
   {
-    title: "Drops of Ink of Cotton",
+    title: "Drops of Ink on Cotton",
     venue: "Municipality of Trikala",
     date: "Nov 2025",
   },
   {
-    title: "Drops of Ink of Cotton",
+    title: "Drops of Ink on Cotton",
     venue: "Peritechnon Gallery · Athens",
     date: "Jan 2026",
   },

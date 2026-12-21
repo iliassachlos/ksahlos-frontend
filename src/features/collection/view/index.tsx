@@ -12,8 +12,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import WestIcon from "@mui/icons-material/West";
 
 import { PhotoDialog } from "@/features/photos/components/photo-dialog";
+import { paths } from "@/routes/paths";
 import { useGetCollectionQuery } from "@/store/apis/collections-api";
-import type { Photo } from "@/types/photos";
 
 const SKELETON_HEIGHTS = [
   280, 380, 320, 420, 300, 360, 440, 290, 350, 410, 270, 390,
@@ -21,9 +21,17 @@ const SKELETON_HEIGHTS = [
 
 export const CollectionView: FC = () => {
   const { slug = "" } = useParams();
-  const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const { data: collection, isLoading } = useGetCollectionQuery(slug);
+
+  const photos = collection?.photos ?? [];
+  const selectedPhoto = selectedIndex === null ? null : photos[selectedIndex];
+  const hasPrev = selectedIndex !== null && selectedIndex > 0;
+  const hasNext = selectedIndex !== null && selectedIndex < photos.length - 1;
+
+  const showPhotoAt = (offset: number) =>
+    setSelectedIndex((index) => (index === null ? null : index + offset));
 
   const theme = useTheme();
   const navigate = useNavigate();
@@ -49,8 +57,8 @@ export const CollectionView: FC = () => {
           }}
         >
           <IconButton
-            onClick={() => navigate("/")}
-            aria-label="Back to home"
+            onClick={() => navigate({ pathname: paths.home, hash: "#collections" })}
+            aria-label="Back to collections"
             sx={{
               width: 34,
               height: 34,
@@ -83,10 +91,10 @@ export const CollectionView: FC = () => {
                   sx={{ height: h, borderRadius: 1 }}
                 />
               ))
-            : (collection?.photos ?? []).map((photo) => (
+            : photos.map((photo, index) => (
                 <Box
                   key={photo._id}
-                  onClick={() => setSelectedPhoto(photo)}
+                  onClick={() => setSelectedIndex(index)}
                   sx={{
                     position: "relative",
                     overflow: "hidden",
@@ -144,7 +152,9 @@ export const CollectionView: FC = () => {
       {selectedPhoto && (
         <PhotoDialog
           photo={selectedPhoto}
-          onClose={() => setSelectedPhoto(null)}
+          onClose={() => setSelectedIndex(null)}
+          onPrev={hasPrev ? () => showPhotoAt(-1) : undefined}
+          onNext={hasNext ? () => showPhotoAt(1) : undefined}
         />
       )}
     </>
